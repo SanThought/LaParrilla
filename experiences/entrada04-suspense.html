@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Entrada cuarta: sobre el tiempo de recarga — suspense y streaming en Next.js." />
+  <title>Nº 04 · sobre el tiempo de recarga — La Parrilla Criolla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <style>
+    :root {
+      --cream: #F2EBD8;
+      --sepia: #3B2E22;
+      --sepia-dim: #6E5A43;
+      --red-margin: #B5251B;
+      --ledger-blue: #1F3E74;
+      --rule: rgba(59, 46, 34, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--sepia);
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      background-image:
+        linear-gradient(to right,
+          transparent 0 88px,
+          var(--red-margin) 88px,
+          var(--red-margin) 89px,
+          transparent 89px 100%),
+        repeating-linear-gradient(to bottom,
+          transparent 0 31px,
+          var(--rule) 31px,
+          var(--rule) 32px);
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 2rem 1rem 5.5rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sepia-dim);
+    }
+    .top a { color: var(--ledger-blue); text-decoration: none; }
+    .top a:hover { text-decoration: underline; }
+    main {
+      max-width: 58ch;
+      margin: 0 auto 0 5.5rem;
+      padding: 3rem 2rem 6rem;
+    }
+    @media (max-width: 700px) {
+      main { margin-left: 5.5rem; padding-right: 1rem; }
+    }
+    .entry-num {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--red-margin);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: "EB Garamond", serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.05;
+      margin: 0 0 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      font-weight: 500;
+      font-size: 1.45rem;
+      margin: 2.5rem 0 0.75rem;
+      font-style: italic;
+    }
+    p { margin: 0 0 1rem; }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.92em;
+      background: rgba(255,255,255,0.45);
+      border: 1px solid rgba(59,46,34,0.2);
+      padding: 0.05em 0.35em;
+    }
+    .margen {
+      border-left: 1px solid var(--ledger-blue);
+      padding-left: 0.75rem;
+      margin: 1.5rem 0;
+      color: var(--ledger-blue);
+      font-style: italic;
+      font-size: 1rem;
+    }
+    .margen::before {
+      content: "al margen · ";
+      font-family: "JetBrains Mono", monospace;
+      font-style: normal;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--sepia-dim);
+    }
+    .stub {
+      margin-top: 3rem;
+      padding: 1rem 1.25rem;
+      border: 1px dashed var(--sepia-dim);
+      color: var(--sepia-dim);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <nav class="top">
+    <a href="../index.html">← a la parrilla</a>
+    <span>libreta · Nº 04</span>
+  </nav>
+
+  <main>
+    <p class="entry-num">Nº 04 · jue 22·abr · cat: next/suspense</p>
+    <h1>Entrada cuarta: sobre el tiempo de recarga</h1>
+
+    <p>
+      Hay un momento en toda aplicación que se parece al que pasa cuando
+      uno le pide un favor a alguien: un silencio antes de la respuesta.
+      Ese silencio, en la web, tiene un nombre: <code>loading</code>.
+    </p>
+
+    <div class="margen">
+      lo que carga tarde enseña a esperar; lo que nunca carga enseña
+      otra cosa.
+    </div>
+
+    <h2>El archivo que aparece mientras no está nada</h2>
+    <p>
+      Next.js reconoce una convención: si al lado de un <code>page.tsx</code>
+      pones un <code>loading.tsx</code>, ese componente se muestra
+      automáticamente mientras el principal todavía no tiene con qué
+      responder. Es el mesero que trae el pan mientras llega el plato.
+    </p>
+
+    <h2><code>&lt;Suspense&gt;</code>, o el arte de permitir la espera</h2>
+    <p>
+      Más adentro, si partes tu página en zonas, cada zona puede tener
+      su propio tiempo. Envuélvela en <code>&lt;Suspense&gt;</code> con un
+      <code>fallback</code> y esa zona carga a su propio ritmo sin
+      bloquear a las otras.
+    </p>
+
+    <div class="stub">stub · aquí va el resto de la entrada</div>
+  </main>
+</body>
+</html>

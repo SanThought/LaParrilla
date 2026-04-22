@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Capítulo de La Parrilla Criolla." />
+  <title>[REEMPLAZAR] — La Parrilla Criolla</title>
+
+  <!--
+    TEMPLATE PARA UN CAPÍTULO AUTOCONTENIDO.
+    ─────────────────────────────────────────
+    Copiar este archivo a `experiences/<tu-id>.html` y reemplazar
+    lo que necesites. Reglas:
+
+      • Cada capítulo es un documento autocontenido.
+        HTML/CSS/JS en un solo archivo (o tu propia subcarpeta
+        si necesitas assets locales — ej: experiences/mi-cap/).
+      • No dependas del stylesheet del index; puedes si quieres
+        importarlo con <link rel="stylesheet" href="../styles.css">
+        para heredar tokens, pero no es obligatorio.
+      • Agregá tu objeto a `experiences.js` en la raíz para que
+        aparezca en la parrilla.
+      • Un enlace "volver a la parrilla" al final ayuda al usuario
+        cuando abre la pestaña directamente.
+  -->
+
+  <style>
+    /* Ejemplo mínimo — reemplazá con tu propio diseño */
+    :root {
+      --bg: #0A0A0F;
+      --fg: #F0EDE6;
+      --accent: #FF2D78;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: ui-monospace, "JetBrains Mono", monospace;
+      background: var(--bg);
+      color: var(--fg);
+      padding: 2rem;
+    }
+    main { max-width: 60ch; }
+    h1 {
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      margin: 0 0 1rem;
+      letter-spacing: 0.02em;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="../index.html">← volver a la parrilla</a></p>
+    <h1>[TÍTULO DEL CAPÍTULO]</h1>
+    <p>[Aquí tu scrollytelling, tu narrativa, tus componentes. Lo que quieras.]</p>
+  </main>
+</body>
+</html>

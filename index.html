@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es" data-filter="all">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="La Parrilla Criolla — una programación de experiencias educativas sobre Next.js 15 y otras tecnologías, contadas en clave colombiana." />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="La Parrilla Criolla" />
+  <meta property="og:description" content="Broadcast + libreta. Next.js 15 en clave colombiana." />
+  <meta property="og:type" content="website" />
+  <title>La Parrilla Criolla — CH.13 · libreta</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- grain overlay: fixed, decorativo, aplicado al body via ::after -->
+
+  <!-- decorative acid blobs: fullscreen, blurred, animated slowly -->
+  <div class="blobs" aria-hidden="true">
+    <span class="blob blob--magenta"></span>
+    <span class="blob blob--cyan"></span>
+    <span class="blob blob--yellow"></span>
+  </div>
+
+  <!-- ────── HEADER / SIGNAL BAR ────── -->
+  <header class="sigbar" role="banner">
+    <div class="sigbar__left">
+      <span class="sigbar__channel">CH.13</span>
+      <span class="sigbar__live" aria-label="en vivo">
+        <span class="dot dot--pulse"></span>EN&nbsp;VIVO
+      </span>
+    </div>
+
+    <a class="sigbar__brand" href="./" aria-label="La Parrilla Criolla — inicio">
+      <span class="sigbar__brand-mark">LA·PARRILLA</span>
+    </a>
+
+    <div class="sigbar__right">
+      <!-- language toggle: es <> en -->
+      <button class="toggle toggle--lang" type="button" data-action="toggle-lang" aria-label="Cambiar idioma">
+        <span data-lang-es class="is-active">ES</span>
+        <span class="toggle__slash">/</span>
+        <span data-lang-en>EN</span>
+      </button>
+
+      <span class="sigbar__time" aria-hidden="true" id="js-clock">--:--</span>
+    </div>
+  </header>
+
+  <!-- ────── HERO ────── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__meta">
+      <span class="meta meta--mono">Nº 000 · transmisión continua</span>
+    </div>
+
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__line hero__line--solid" data-scanline>PARRILLA</span>
+      <span class="hero__line hero__line--stroke" data-scanline>CRIOLLA</span>
+    </h1>
+
+    <p class="hero__subtitle">
+      <span data-i18n="hero.sub.es" lang="es">broadcast + libreta · next.js 15 en clave colombiana</span>
+      <span data-i18n="hero.sub.en" lang="en" hidden>broadcast + ledger · next.js 15 in a colombian key</span>
+    </p>
+
+    <!-- libreta-style margin note inside the acid hero: a bridge element -->
+    <aside class="hero__margin" aria-hidden="false">
+      <span class="margin__num">*</span>
+      <span class="margin__text" data-i18n="hero.margin.es" lang="es">al margen: una parrilla también es una libreta. las entradas se numeran; los canales también.</span>
+      <span class="margin__text" data-i18n="hero.margin.en" lang="en" hidden>margin: a grill is also a ledger. entries get numbered; so do channels.</span>
+    </aside>
+
+    <div class="hero__cta-row">
+      <a class="btn btn--primary" href="#parrilla">
+        <span data-i18n="hero.cta.es" lang="es">VER LA PARRILLA ↓</span>
+        <span data-i18n="hero.cta.en" lang="en" hidden>SEE THE GRID ↓</span>
+      </a>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span class="hero__scroll-line"></span>
+      <span class="hero__scroll-label">SCROLL</span>
+    </div>
+  </section>
+
+  <!-- ────── SECTION 01 · PARRILLA / CHANNEL GUIDE ────── -->
+  <section class="section" id="parrilla" aria-labelledby="parrilla-title">
+    <header class="section__head">
+      <span class="section__num">01</span>
+      <h2 class="section__title" id="parrilla-title">
+        <span data-i18n="grid.title.es" lang="es">PARRILLA DE PROGRAMACIÓN</span>
+        <span data-i18n="grid.title.en" lang="en" hidden>CHANNEL GUIDE</span>
+      </h2>
+      <p class="section__dek">
+        <span data-i18n="grid.dek.es" lang="es">cada entrada es un capítulo autocontenido · dos autores · dos sistemas de diseño</span>
+        <span data-i18n="grid.dek.en" lang="en" hidden>each entry is a self-contained chapter · two authors · two design systems</span>
+      </p>
+    </header>
+
+    <!-- filter chips: TODO / CH.13 (dev a) / LIBRETA (dev b) / EN VIVO -->
+    <nav class="filters" aria-label="Filtros de la parrilla">
+      <button type="button" class="chip is-active" data-filter-btn="all">
+        <span class="chip__dot"></span>
+        <span data-i18n="filter.all.es" lang="es">TODO</span>
+        <span data-i18n="filter.all.en" lang="en" hidden>ALL</span>
+        <span class="chip__count" data-count="all">0</span>
+      </button>
+      <button type="button" class="chip chip--a" data-filter-btn="A">
+        <span class="chip__dot"></span>CH.13
+        <span class="chip__count" data-count="A">0</span>
+      </button>
+      <button type="button" class="chip chip--b" data-filter-btn="B">
+        <span class="chip__dot"></span>libreta
+        <span class="chip__count" data-count="B">0</span>
+      </button>
+      <button type="button" class="chip chip--live" data-filter-btn="live">
+        <span class="chip__dot dot--pulse"></span>
+        <span data-i18n="filter.live.es" lang="es">EN VIVO</span>
+        <span data-i18n="filter.live.en" lang="en" hidden>LIVE</span>
+        <span class="chip__count" data-count="live">0</span>
+      </button>
+    </nav>
+
+    <!-- grid of experience cards, rendered by app.js -->
+    <div class="grid" id="grid" role="list" aria-live="polite"></div>
+
+    <!-- empty state shown when filter returns nothing -->
+    <p class="grid__empty" id="grid-empty" hidden>
+      <span data-i18n="grid.empty.es" lang="es">No hay emisiones bajo este filtro.</span>
+      <span data-i18n="grid.empty.en" lang="en" hidden>No broadcasts under this filter.</span>
+    </p>
+  </section>
+
+  <!-- ────── SECTION 02 · ABOUT ────── -->
+  <section class="section section--about" id="sobre" aria-labelledby="about-title">
+    <header class="section__head">
+      <span class="section__num">02</span>
+      <h2 class="section__title" id="about-title">
+        <span data-i18n="about.title.es" lang="es">SOBRE LA SEÑAL</span>
+        <span data-i18n="about.title.en" lang="en" hidden>ABOUT THE SIGNAL</span>
+      </h2>
+    </header>
+
+    <div class="about">
+      <div class="about__prose">
+        <p data-i18n="about.p1.es" lang="es">
+          <em>La Parrilla Criolla</em> es una programación de experiencias web educativas: cada capítulo es una página autocontenida que explica un concepto de <strong>Next.js 15</strong> (u otra tecnología) usando narrativa colombiana satírica. Dos autores producen en paralelo con estéticas distintas pero comparten la misma grilla.
+        </p>
+        <p data-i18n="about.p1.en" lang="en" hidden>
+          <em>La Parrilla Criolla</em> is a schedule of educational web experiences: each chapter is a self-contained page that explains a concept of <strong>Next.js 15</strong> (or another technology) through satirical Colombian narrative. Two authors produce in parallel with distinct aesthetics but share the same grid.
+        </p>
+
+        <p data-i18n="about.p2.es" lang="es">
+          Sin frameworks, sin build step. HTML/CSS/JS plano. Se abre con <code>file://</code> y vive en GitHub Pages sin tocar una sola configuración.
+        </p>
+        <p data-i18n="about.p2.en" lang="en" hidden>
+          No frameworks, no build step. Plain HTML/CSS/JS. It runs from <code>file://</code> and lives on GitHub Pages without touching a single config.
+        </p>
+      </div>
+
+      <!-- saldo / ledger: libreta-style accounting rendered as signal stats -->
+      <aside class="saldo" aria-label="Saldo / balance">
+        <h3 class="saldo__title">
+          <span data-i18n="saldo.title.es" lang="es">SALDO</span>
+          <span data-i18n="saldo.title.en" lang="en" hidden>BALANCE</span>
+        </h3>
+        <dl class="saldo__list" id="saldo-list">
+          <!-- populated by app.js -->
+        </dl>
+        <p class="saldo__foot">
+          <span class="saldo__foot-label" data-i18n="saldo.foot.es" lang="es">lo que queda /</span>
+          <span class="saldo__foot-label" data-i18n="saldo.foot.en" lang="en" hidden>what remains /</span>
+          <span class="saldo__foot-value">curiosidad</span>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ────── FOOTER · SIGNAL BAR ────── -->
+  <footer class="footer" id="saldo" aria-labelledby="footer-title">
+    <div class="footer__bar" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="footer__grid">
+      <span class="footer__num">03</span>
+      <h2 class="footer__title" id="footer-title">
+        <span data-i18n="footer.title.es" lang="es">FIN DE LA EMISIÓN · EOF</span>
+        <span data-i18n="footer.title.en" lang="en" hidden>END OF BROADCAST · EOF</span>
+      </h2>
+      <p class="footer__line">
+        <span data-i18n="footer.line.es" lang="es">hecho en los andes con arepa y <code>npm ~~install~~ none</code> · licencia mit</span>
+        <span data-i18n="footer.line.en" lang="en" hidden>made in the andes with arepa and <code>npm ~~install~~ none</code> · mit license</span>
+      </p>
+      <ul class="footer__links">
+        <li><a href="https://github.com/" target="_blank" rel="noopener">REPO ↗</a></li>
+        <li><a href="#parrilla">PARRILLA ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- data + app: order matters. experiences.js declares window.EXPERIENCES -->
+  <script src="experiences.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
